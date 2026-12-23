@@ -11,7 +11,7 @@ import {
 } from './components/PixelArt'
 import { StationDrawer } from './components/StationDrawer'
 
-const MIN_LOADING_DURATION_MS = 1500
+const MIN_LOADING_DURATION_MS = 500
 
 export default function App() {
   const [data, setData] = useState(null)
