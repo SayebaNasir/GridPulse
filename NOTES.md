@@ -10,13 +10,14 @@
 ## Design decisions
 
 1. I used a calm, status-first layout using light red, amber, green, and blue colors with pixel type of overall design instead of a dense complicated administration grid. This makes urgent stations easy to find.
+   - **Alternative considered:** A large Dhaka area map was set aside because it could hide urgent operational information.
 2. I used a table for station triage and a heatmap for hourly demand. This is clearer than adding extra charts, because a table is better for decisions and a heatmap is better for understanding peak time patterns.
+   - **Alternative considered:** More charts were set aside because the table and heatmap are clearer for making decisions.
 
 ## Data handling
 
 The app excludes 12 duplicate session IDs, 9 sessions with missing required values, 6 with negative energy, and 4 with invalid durations. It also removes sessions with unknown station/charger references and invalid revenue values, and keeps resolved and unresolved faults separate; technician tickets are not treated as faults unless a matching open fault exists.
 
-Many sessions overlap in time on the same charger: 3,251 session starts occur before an earlier session on that charger has ended, across 167 of 172 chargers. This is treated as a data-quality concern because a charger would normally serve one session at a time, but the current cleaning does not automatically exclude those records; their timestamps or charger assignments need validation.
 
 The demand heatmap counts these overlapping records as they are present in the export; the overlap caveat applies to its active-session counts.
 
