@@ -7,7 +7,6 @@ import {
   BlueBandFringe,
   FooterGreenFringe,
   ClosingNatureCardArt,
-  AreaDirectory,
 } from './components/PixelArt'
 import { StationDrawer } from './components/StationDrawer'
 
@@ -269,7 +268,10 @@ export default function App() {
                 <span className="kpi-label">Healthy Stations</span>
                 <span className="kpi-value">{analytics.healthyCount}/{analytics.totalStations}</span>
                 <span className="kpi-meta">
-                  <span style={{ color: '#b8322d' }}>{analytics.criticalCount} <strong style={{ fontWeight: 800 }}>critical</strong></span> · {analytics.attentionCount} attention
+                  <span style={{ color: '#b8322d' }}>
+                    {analytics.criticalCount} <strong style={{ fontWeight: 800 }}>critical</strong>
+                  </span>
+                  <span>· {analytics.attentionCount} attention</span>
                 </span>
               </div>
               <div className="kpi-card">
@@ -277,13 +279,13 @@ export default function App() {
                 <span className="kpi-value">{formatBdt(analytics.totalRevenue)}</span>
                 <span className="kpi-meta">
                   {analytics.rangeRevenueDeltaPct === null ? (
-                    'No previous period'
+                    <span>No previous period</span>
                   ) : (
                     <>
                       <span className={analytics.rangeRevenueDeltaPct >= 0 ? 'delta-up' : 'delta-down'}>
                         {analytics.rangeRevenueDeltaPct >= 0 ? '+' : ''}{analytics.rangeRevenueDeltaPct.toFixed(1)}%
-                      </span>{' '}
-                      vs previous {rangeKey === '7d' ? '7 days' : 'period'}
+                      </span>
+                      <span>vs previous {rangeKey === '7d' ? '7 days' : 'period'}</span>
                     </>
                   )}
                 </span>
@@ -292,15 +294,20 @@ export default function App() {
                 <span className="kpi-label">Energy Delivered</span>
                 <span className="kpi-value">{formatNum(analytics.totalEnergy)}</span>
                 <span className="kpi-meta">
-                  kWh ·{' '}
                   {analytics.rangeEnergyDeltaPct === null ? (
-                    'No previous period'
+                    <>
+                      <span>kWh</span>
+                      <span>No previous period</span>
+                    </>
                   ) : (
                     <>
-                      <span className={analytics.rangeEnergyDeltaPct >= 0 ? 'delta-up' : 'delta-down'}>
-                        {analytics.rangeEnergyDeltaPct >= 0 ? '+' : ''}{analytics.rangeEnergyDeltaPct.toFixed(1)}%
-                      </span>{' '}
-                      vs previous {rangeKey === '7d' ? '7 days' : 'period'}
+                      <span>
+                        kWh ·{' '}
+                        <span className={analytics.rangeEnergyDeltaPct >= 0 ? 'delta-up' : 'delta-down'}>
+                          {analytics.rangeEnergyDeltaPct >= 0 ? '+' : ''}{analytics.rangeEnergyDeltaPct.toFixed(1)}%
+                        </span>
+                      </span>
+                      <span>vs previous {rangeKey === '7d' ? '7 days' : 'period'}</span>
                     </>
                   )}
                 </span>
@@ -309,7 +316,10 @@ export default function App() {
                 <span className="kpi-label">Open Faults</span>
                 <span className="kpi-value">{analytics.openFaultCount}</span>
                 <span className="kpi-meta">
-                  {analytics.criticalOpenCount} high/<strong style={{ fontWeight: 800 }}>critical</strong> priority
+                  <span>
+                    {analytics.criticalOpenCount} high/<strong style={{ fontWeight: 800 }}>critical</strong>
+                  </span>
+                  <span>priority</span>
                 </span>
               </div>
             </div>
@@ -324,7 +334,7 @@ export default function App() {
                   border: 0,
                   padding: '4px 6px',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 11,
+                  fontSize: 14,
                   color: 'var(--color-faint)',
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -414,8 +424,9 @@ export default function App() {
                           <tr key={st.station_id} onClick={() => setSelectedStationId(st.station_id)}>
                             <td>
                               <div style={{ fontWeight: 500, color: 'var(--color-ink)' }}>{st.name}</div>
-                              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--color-faint)' }}>
-                                {st.station_id} · {st.chargerCount} chargers
+                              <div className="station-submeta">
+                                <span>{st.station_id}</span>
+                                <span>{st.chargerCount} chargers</span>
                               </div>
                             </td>
                             <td>{st.area}</td>
@@ -464,14 +475,14 @@ export default function App() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
                   <div>
                     <div className="kpi-label">Revenue Comparison (BDT)</div>
-                    <div style={{ fontSize: 13, color: 'var(--color-faint)', marginTop: 2 }}>
+                    <div style={{ fontSize: 15, color: 'var(--color-faint)', marginTop: 2 }}>
                       {currentPeriodLabel} ({analytics.bounds.start.slice(5)}–{analytics.bounds.end.slice(5)})
                       {analytics.hasPreviousPeriod
                         ? ` vs ${previousPeriodLabel} (${analytics.bounds.prevStart.slice(5)}–${analytics.bounds.prevEnd.slice(5)})`
                         : ' · no previous period in export'}
                     </div>
                   </div>
-                  <div style={{ display: 'flex', gap: 8, fontSize: 12, color: 'var(--color-body)' }}>
+                  <div style={{ display: 'flex', gap: 8, fontSize: 14, color: 'var(--color-body)' }}>
                     <button
                       type="button"
                       className={`legend-chip ${!analytics.hasPreviousPeriod || weekSeries !== 'prev' ? 'is-on' : ''}`}
@@ -600,9 +611,9 @@ export default function App() {
                                       x={x}
                                       y={previousLabelY}
                                       textAnchor="middle"
-                                      fontSize="10"
+                                      fontSize="12"
                                       fontFamily="IBM Plex Mono, monospace"
-                                      fill="#8a8a84"
+                                      fill="var(--color-body)"
                                     >
                                       {formatBdt(b.prev)}
                                     </text>
@@ -617,7 +628,7 @@ export default function App() {
                                       x={x}
                                       y={currentLabelY}
                                       textAnchor="middle"
-                                      fontSize="11"
+                                      fontSize="13"
                                       fontFamily="IBM Plex Mono, monospace"
                                       fill="var(--color-ink)"
                                       fontWeight="500"
@@ -632,7 +643,7 @@ export default function App() {
                                   x={x}
                                   y={H - 8}
                                   textAnchor="middle"
-                                  fontSize="12"
+                                  fontSize="14"
                                   fontFamily="IBM Plex Mono, monospace"
                                   fill="var(--color-faint)"
                                 >
@@ -683,7 +694,7 @@ export default function App() {
               </p>
               <div className="inner-panel" style={{ marginTop: 20, padding: 16 }}>
                 <div className="kpi-label">Quick Takeaway</div>
-                <p style={{ margin: '6px 0 0', fontSize: 13 }}>
+                <p style={{ margin: '6px 0 0', fontSize: 15 }}>
                   {analytics.hasPreviousPeriod
                     ? 'Select either period to focus on its revenue; Overall shows both. The date range and area filters update this chart.'
                     : 'Only the selected period is available because the export contains no earlier 30-day data.'}
@@ -706,8 +717,20 @@ export default function App() {
             <div className="inner-panel">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
                 <div className="kpi-label">Sessions by Area & Hour of Day (00:00 – 23:00)</div>
-                <div style={{ fontSize: 12, color: 'var(--color-faint)' }}>
-                  Peak hour: <strong style={{ color: 'var(--color-ink)' }}>{String(analytics.peakHour).padStart(2, '0')}:00</strong>
+                <div style={{ fontSize: 13, color: '#34463a', fontWeight: 500 }}>
+                  Peak hour:{' '}
+                  <strong
+                    style={{
+                      display: 'inline-block',
+                      padding: '3px 7px',
+                      borderRadius: 6,
+                      background: '#d8f3dc',
+                      color: '#155d2d',
+                      fontWeight: 700,
+                    }}
+                  >
+                    {String(analytics.peakHour).padStart(2, '0')}:00
+                  </strong>
                 </div>
               </div>
 
@@ -719,8 +742,9 @@ export default function App() {
                       key={h}
                       style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: 9,
-                        color: 'var(--color-faint)',
+                        fontSize: 12,
+                        color: h === analytics.peakHour ? '#21834a' : 'var(--color-faint)',
+                        fontWeight: h === analytics.peakHour ? 700 : 400,
                         textAlign: 'center',
                       }}
                     >
@@ -730,7 +754,7 @@ export default function App() {
 
                   {analytics.areaHourMatrix.map((row) => (
                     <React.Fragment key={row.area}>
-                      <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-heading)', paddingRight: 8 }}>
+                      <span className="heatmap-area-label">
                         {row.area}
                       </span>
                       {row.counts.map((cnt, h) => {
@@ -744,7 +768,7 @@ export default function App() {
                             ? '#8dc2ff'
                             : intensity < 0.75
                             ? '#3d92eb'
-                            : '#1a6fd1'
+                            : '#5cbd6c'
                         return (
                           <div
                             key={h}
@@ -774,7 +798,7 @@ export default function App() {
                     >
                       <div className="underutilized-name">{st.name}</div>
                       <div className="underutilized-meta">
-                        <span>{st.area}</span>
+                        <span className="underutilized-area">{st.area}</span>
                         <span>{st.utilizationPct}% est.</span>
                       </div>
                     </button>
@@ -786,19 +810,6 @@ export default function App() {
         </div>
       </div>
       <BlueBandFringe />
-
-      {/* Section: Dhaka Area Word Search */}
-      <section className="discovery-section">
-        <div className="marketing-container">
-          <h2 className="heading-small">
-            Every area, charger, and fault.
-          </h2>
-          <p style={{ maxWidth: 480, margin: '12px auto 0', color: 'var(--color-faint)' }}>
-            From Banani and Gulshan to Mirpur and Motijheel, GridPulse surfaces the signals operators actually need each morning.
-          </p>
-          <AreaDirectory areas={data.areas} />
-        </div>
-      </section>
 
       {/* Section: Closing Illustrated Destination */}
       <footer className="closing-section">

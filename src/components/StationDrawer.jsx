@@ -41,7 +41,7 @@ export function StationDrawer({ station, data, bounds, onClose }) {
           <div>
             <p className="chapter-label">{station.station_id} · {station.area}</p>
             <h2 className="heading-small" style={{ fontSize: 28 }}>{station.name}</h2>
-            <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--color-faint)' }}>
+            <p style={{ margin: '6px 0 0', fontSize: 15, color: 'var(--color-faint)' }}>
               Opened {station.opened_on} · ৳{station.price_per_kwh_bdt}/kWh · {station.chargerCount} chargers
             </p>
           </div>
@@ -87,7 +87,7 @@ export function StationDrawer({ station, data, bounds, onClose }) {
                 <span
                   style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: 10,
+                    fontSize: 12,
                     color: 'var(--color-faint)',
                     visibility: index % labelInterval === 0 || index === dailyEnergy.length - 1 ? 'visible' : 'hidden',
                   }}
@@ -116,7 +116,7 @@ export function StationDrawer({ station, data, bounds, onClose }) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    fontSize: 12,
+                    fontSize: 13,
                   }}
                 >
                   <div>
@@ -155,7 +155,7 @@ export function StationDrawer({ station, data, bounds, onClose }) {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     gap: 12,
-                    fontSize: 12,
+                    fontSize: 13,
                   }}
                 >
                   <div>
@@ -184,7 +184,7 @@ export function StationDrawer({ station, data, bounds, onClose }) {
         <div className="inner-panel" style={{ marginTop: 16 }}>
           <div className="kpi-label" style={{ marginBottom: 10 }}>Recent Charging Sessions ({sessions.length} in range)</div>
           {sessions.length === 0 ? (
-            <p style={{ fontSize: 13, color: 'var(--color-faint)', margin: 0 }}>No sessions in the selected date range.</p>
+            <p style={{ fontSize: 15, color: 'var(--color-faint)', margin: 0 }}>No sessions in the selected date range.</p>
           ) : (
             <div className="table-wrap">
               <table className="ops-table">
