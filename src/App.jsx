@@ -217,10 +217,10 @@ export default function App() {
       </section>
 
       {/* Section: Two-tone Thesis + Machined-Frame Overview & Global Filters */}
-      <section id="overview" className="section-block">
+      <section id="overview" className="section-block overview-section">
         <div className="marketing-container">
           <p className="eyebrow" style={{ textAlign: 'center' }}>Operations Overview · {data.meta.period}</p>
-          <h2 className="heading-two-tone" style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto 36px' }}>
+          <h2 className="heading-two-tone overview-heading" style={{ textAlign: 'center', maxWidth: 760 }}>
             Start with what needs attention.<br /><span className="muted">See how the network performed across the available export period.</span>
           </h2>
 
