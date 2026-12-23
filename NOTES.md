@@ -12,8 +12,6 @@
 1. I used a calm, status-first layout using light red, amber, green, and blue colors with pixel type of overall design instead of a dense complicated administration grid. This makes urgent stations easy to find.
 2. I used a table for station triage and a heatmap for hourly demand. This is clearer than adding extra charts, because a table is better for decisions and a heatmap is better for understanding peak time patterns.
 
-Alternative layouts, such as a large Dhaka area map, chart etc., were set aside because they could hide the urgent operational information on a first morning review.
-
 ## Data handling
 
 The app removes duplicate session IDs, sessions with missing required fields, unknown station/charger references, negative or invalid energy and revenue values, and sessions with an invalid duration. It also keeps resolved and unresolved faults separate and does not treat technician tickets as faults unless a matching open fault exists.
@@ -22,4 +20,6 @@ Station health is based on unresolved faults: critical faults are highest priori
 
 ## AI use
 
-I used AI tools to help in organizing the dashboard structure, inspect and clean the exported data, generate implementation suggestions, and review the final build. I made and checked the project decisions, code, and presentation based on the requirements.
+AI tools assisted with organizing the dashboard structure, inspecting and cleaning the exported data, suggesting implementation approaches, and reviewing the final build.
+
+I made and verified the project decisions, code, and presentation against the requirements.
