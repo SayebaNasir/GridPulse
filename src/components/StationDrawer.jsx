@@ -168,7 +168,11 @@ export function StationDrawer({ station, data, bounds, onClose }) {
                     </div>
                   </div>
                   <span className={`status-pill ${f.isOpen ? (f.severity === 'critical' ? 'critical' : 'attention') : 'healthy'}`}>
-                    {f.isOpen ? f.severity : 'resolved'}
+                    {f.isOpen
+                      ? f.severity === 'critical'
+                        ? <strong style={{ fontWeight: 800 }}>critical</strong>
+                        : f.severity
+                      : 'resolved'}
                   </span>
                 </div>
               ))}

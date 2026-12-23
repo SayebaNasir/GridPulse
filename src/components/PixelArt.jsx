@@ -10,6 +10,7 @@ export function GridPulseLoadingScreen({ progress }) {
       <header className="loading-header">
         <div className="loading-brand-group">
           <a href="#top" className="brand-mark loading-brand">
+            <img className="brand-logo" src="/gridpulse-logo.svg" alt="" />
             <span>GridPulse</span>
           </a>
         </div>

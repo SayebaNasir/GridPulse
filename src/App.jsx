@@ -153,6 +153,7 @@ export default function App() {
       <header className={`top-nav ${navOnPaper ? 'on-paper' : 'over-art'}`}>
         <div className="nav-inner">
           <a href="#top" className="brand-mark">
+            <img className="brand-logo" src="/gridpulse-logo.svg" alt="" />
             <span>GridPulse</span>
           </a>
           <nav className="nav-links" aria-label="Primary sections">
@@ -268,7 +269,7 @@ export default function App() {
                 <span className="kpi-label">Healthy Stations</span>
                 <span className="kpi-value">{analytics.healthyCount}/{analytics.totalStations}</span>
                 <span className="kpi-meta">
-                  <span style={{ color: '#b8322d', fontWeight: 500 }}>{analytics.criticalCount} critical</span> · {analytics.attentionCount} attention
+                  <span style={{ color: '#b8322d' }}>{analytics.criticalCount} <strong style={{ fontWeight: 800 }}>critical</strong></span> · {analytics.attentionCount} attention
                 </span>
               </div>
               <div className="kpi-card">
@@ -308,7 +309,7 @@ export default function App() {
                 <span className="kpi-label">Open Faults</span>
                 <span className="kpi-value">{analytics.openFaultCount}</span>
                 <span className="kpi-meta">
-                  {analytics.criticalOpenCount} high/critical priority
+                  {analytics.criticalOpenCount} high/<strong style={{ fontWeight: 800 }}>critical</strong> priority
                 </span>
               </div>
             </div>
@@ -361,7 +362,7 @@ export default function App() {
                 Which stations need attention. <span className="muted">And how urgently to dispatch.</span>
               </h2>
               <p style={{ marginTop: 16 }}>
-                Stations are ranked by unresolved critical and high-severity faults first. Select any row to inspect chargers, tickets, and recent charging sessions.
+                Stations are ranked by unresolved <strong style={{ fontWeight: 800 }}>critical</strong> and high-severity faults first. Select any row to inspect chargers, tickets, and recent charging sessions.
               </p>
 
               <div className="capability-stack">
@@ -377,7 +378,11 @@ export default function App() {
                     onClick={() => setTriageFilter(row.key)}
                   >
                     <span className="cap-idx">{row.idx}</span>
-                    <span className="cap-label">{row.label}</span>
+                    <span className="cap-label">
+                      {row.key === 'critical'
+                        ? <><strong style={{ fontWeight: 800 }}>Critical</strong> faults ({analytics.criticalCount})</>
+                        : row.label}
+                    </span>
                     <Plus size={15} color="#8e8c8b" />
                   </button>
                 ))}
