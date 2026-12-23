@@ -814,6 +814,11 @@ body.dark-mode .top-nav.on-paper .nav-links {
   background: #f5f5f2;
 }
 
+.ops-table tbody tr:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: -2px;
+}
+
 .station-list-footer {
   display: flex;
   align-items: center;
@@ -921,6 +926,49 @@ body.dark-mode .top-nav.on-paper .nav-links {
 .heatmap-cell:hover {
   transform: scale(1.18);
   outline: 1px solid var(--color-ink);
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 12px;
+  color: var(--color-body);
+  font-size: 13px;
+}
+
+.heatmap-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.heatmap-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.heatmap-legend-swatch.very-low {
+  background: #d6e9ff;
+}
+
+.heatmap-legend-swatch.low {
+  background: #8dc2ff;
+}
+
+.heatmap-legend-swatch.medium {
+  background: #3d92eb;
+}
+
+.heatmap-legend-swatch.peak {
+  background: #5cbd6c;
+}
+
+.heatmap-legend-swatch.none {
+  background: #f1f1ee;
+  border: 1px solid var(--color-edge);
 }
 
 .underutilized-card {

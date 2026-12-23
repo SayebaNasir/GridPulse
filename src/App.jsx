@@ -421,7 +421,17 @@ export default function App() {
                       </thead>
                       <tbody id="station-triage-rows">
                         {filteredTriage.slice(0, showAllStations ? filteredTriage.length : 15).map((st) => (
-                          <tr key={st.station_id} onClick={() => setSelectedStationId(st.station_id)}>
+                          <tr
+                            key={st.station_id}
+                            tabIndex={0}
+                            onClick={() => setSelectedStationId(st.station_id)}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault()
+                                setSelectedStationId(st.station_id)
+                              }
+                            }}
+                          >
                             <td>
                               <div style={{ fontWeight: 500, color: 'var(--color-ink)' }}>{st.name}</div>
                               <div className="station-submeta">
@@ -716,7 +726,7 @@ export default function App() {
           <div className="machined-frame" style={{ color: 'var(--color-body)' }}>
             <div className="inner-panel">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
-                <div className="kpi-label">Sessions by Area & Hour of Day (00:00 – 23:00)</div>
+                <div className="kpi-label">Active Sessions by Area & Hour of Day (00:00 – 23:00)</div>
                 <div style={{ fontSize: 13, color: '#34463a', fontWeight: 500 }}>
                   Peak hour:{' '}
                   <strong
@@ -732,6 +742,30 @@ export default function App() {
                     {String(analytics.peakHour).padStart(2, '0')}:00
                   </strong>
                 </div>
+              </div>
+
+              <div className="heatmap-legend" role="group" aria-label="Heatmap legend">
+                <span>Share of peak active-session count (peak: {analytics.maxHeat}):</span>
+                <span className="heatmap-legend-item">
+                  <span className="heatmap-legend-swatch none" aria-hidden="true" />
+                  0 sessions
+                </span>
+                <span className="heatmap-legend-item">
+                  <span className="heatmap-legend-swatch very-low" aria-hidden="true" />
+                  &lt;25%
+                </span>
+                <span className="heatmap-legend-item">
+                  <span className="heatmap-legend-swatch low" aria-hidden="true" />
+                  25–&lt;50%
+                </span>
+                <span className="heatmap-legend-item">
+                  <span className="heatmap-legend-swatch medium" aria-hidden="true" />
+                  50–&lt;100%
+                </span>
+                <span className="heatmap-legend-item">
+                  <span className="heatmap-legend-swatch peak" aria-hidden="true" />
+                  Peak (100%)
+                </span>
               </div>
 
               <div className="table-wrap">
@@ -766,7 +800,7 @@ export default function App() {
                             ? '#d6e9ff'
                             : intensity < 0.5
                             ? '#8dc2ff'
-                            : intensity < 0.75
+                            : intensity < 1
                             ? '#3d92eb'
                             : '#5cbd6c'
                         return (
@@ -774,7 +808,7 @@ export default function App() {
                             key={h}
                             className="heatmap-cell"
                             style={{ background: bg }}
-                            title={`${row.area} @ ${String(h).padStart(2, '0')}:00 -- ${cnt} sessions`}
+                            title={`${row.area} @ ${String(h).padStart(2, '0')}:00 -- ${cnt} active sessions (${(intensity * 100).toFixed(1)}% of peak ${analytics.maxHeat})`}
                           />
                         )
                       })}

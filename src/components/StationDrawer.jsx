@@ -1,8 +1,19 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { X, Zap, AlertTriangle, CheckCircle2, Clock } from 'lucide-react'
 import { formatBdt, formatNum } from '../lib/data'
 
 export function StationDrawer({ station, data, bounds, onClose }) {
+  useEffect(() => {
+    if (!station) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [station, onClose])
+
   if (!station) return null
 
   const chargers = data.chargers.filter((c) => c.station_id === station.station_id)

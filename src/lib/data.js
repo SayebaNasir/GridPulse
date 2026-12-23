@@ -262,21 +262,42 @@ export function computeAnalytics(data, rangeKey, areaFilter) {
     prev: previousDates.length ? Math.round(previousRevenueByDate.get(previousDates[index]) || 0) : null,
   }))
 
-  // Demand heatmap: area x hour (0..23)
+  // Demand heatmap: count sessions active in each local clock hour.
+  const heatRangeStartMs = Date.parse(`${bounds.start}T00:00:00`)
+  const heatRangeEnd = new Date(`${bounds.end}T00:00:00`)
+  heatRangeEnd.setDate(heatRangeEnd.getDate() + 1)
+  const heatRangeEndMs = heatRangeEnd.getTime()
+  const heatmapSessions = data.sessions.filter(
+    (s) =>
+      stationIdSet.has(s.station_id) &&
+      s.startMs < heatRangeEndMs &&
+      s.endMs > heatRangeStartMs,
+  )
+  const areaByStationId = new Map(filteredStations.map((station) => [station.station_id, station.area]))
   const heatAreas = areaFilter === 'All' ? data.areas : [areaFilter]
   const areaHourMatrix = heatAreas.map((area) => {
     const counts = Array(24).fill(0)
-    for (const s of sessionsInRange) {
-      const st = data.stations.find((x) => x.station_id === s.station_id)
-      if (st && st.area === area) counts[s.hour]++
+    for (const session of heatmapSessions) {
+      if (areaByStationId.get(session.station_id) !== area) continue
+
+      const hourStart = new Date(Math.max(session.startMs, heatRangeStartMs))
+      hourStart.setMinutes(0, 0, 0)
+      while (hourStart.getTime() < session.endMs && hourStart.getTime() < heatRangeEndMs) {
+        counts[hourStart.getHours()]++
+        hourStart.setHours(hourStart.getHours() + 1)
+      }
     }
     return { area, counts }
   })
   const maxHeat = Math.max(1, ...areaHourMatrix.flatMap((r) => r.counts))
 
-  // Peak hour overall
+  // Peak hour is based on the total active-session count across areas.
   const hourTotals = Array(24).fill(0)
-  for (const s of sessionsInRange) hourTotals[s.hour]++
+  for (const row of areaHourMatrix) {
+    row.counts.forEach((count, hour) => {
+      hourTotals[hour] += count
+    })
+  }
   const peakHour = hourTotals.indexOf(Math.max(...hourTotals))
 
   // Lowest session-based utilization estimates
